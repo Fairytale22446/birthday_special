@@ -1,0 +1,613 @@
+<!-- Save as hafsa-birthday.html and open in any modern browser -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Birthday Surprise — Hafsa</title>
+    <style>
+      :root {
+        --bg1: #fff9f9; /* soft pastel pink */
+        --bg2: #f9f7ff; /* very light lavender */
+        --accent1: #c9a7eb; /* lilac */
+        --accent2: #fbb1bd; /* soft peach pink */
+        --muted: #7d7d8c; /* soft grey */
+        --card: rgba(255, 255, 255, 0.8);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+      }
+      body {
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #222;
+      }
+
+      .app {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        max-width: 1100px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        width: 95%;
+        max-width: 980px;
+        border-radius: 20px;
+        padding: 36px;
+        background: var(--card);
+        box-shadow: 0 18px 60px rgba(12, 14, 40, 0.08);
+        backdrop-filter: blur(6px);
+        position: relative;
+        overflow: visible;
+        text-align: center;
+      }
+
+      .big-heading {
+        font-weight: 900;
+        font-size: 48px;
+        line-height: 1;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 10px 40px rgba(150, 120, 200, 0.1);
+      }
+
+      .subtitle {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .dots {
+        display: inline-block;
+        margin-left: 8px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin: 0 3px;
+        background: #ccc;
+        border-radius: 50%;
+        opacity: 0.6;
+        transform: translateY(0);
+        animation: dot 1s infinite;
+      }
+      .dot.d1 {
+        animation-delay: 0s;
+      }
+      .dot.d2 {
+        animation-delay: 0.12s;
+      }
+      .dot.d3 {
+        animation-delay: 0.24s;
+      }
+      @keyframes dot {
+        0% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        50% {
+          transform: translateY(-6px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+      }
+
+      .question {
+        margin-top: 26px;
+        padding: 22px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.65),
+          rgba(255, 255, 255, 0.5)
+        );
+        border-radius: 14px;
+        display: inline-block;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        margin: 8px;
+        background: linear-gradient(90deg, #fbc2eb, #a6c1ee);
+        box-shadow: 0 8px 24px rgba(120, 100, 180, 0.08);
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 2px solid rgba(0, 0, 0, 0.06);
+        font-weight: 700;
+      }
+
+      .message {
+        margin-top: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 16px;
+        border-radius: 12px;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .photo-wrap {
+        margin-top: 18px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-direction: column;
+      }
+      .avatar {
+        width: 220px;
+        height: 220px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(20, 20, 40, 0.06);
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* was 'cover' before */
+        display: block;
+        border-radius: 18px;
+        background-color: #fff;
+      }
+
+      .wish {
+        font-weight: 800;
+        font-size: 28px;
+        margin-top: 8px;
+        color: #5a3e85;
+      }
+
+      .surprise-btn {
+        margin-top: 12px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #fbd3e9, #bbd2c5);
+        font-weight: 800;
+        cursor: pointer;
+        border: none;
+      }
+
+      .slideshow {
+        margin-top: 22px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 14px 40px rgba(12, 12, 30, 0.06);
+        position: relative;
+        max-width: 780px;
+        height: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.9s ease, transform 0.9s ease;
+        transform: scale(0.98);
+      }
+      .slide.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* instead of cover */
+        background-color: #fff;
+        display: block;
+      }
+
+      .final-wish {
+        font-size: 26px;
+        font-weight: 800;
+        margin-top: 18px;
+        background: linear-gradient(90deg, #f6d365, #fda085);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .footer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 720px) {
+        .big-heading {
+          font-size: 34px;
+        }
+        .avatar {
+          width: 160px;
+          height: 160px;
+        }
+        .slideshow {
+          height: 260px;
+        }
+      }
+
+      canvas.layer {
+        position: fixed;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .card {
+        position: relative;
+        z-index: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="fireCanvas" class="layer"></canvas>
+    <canvas id="confettiCanvas" class="layer"></canvas>
+    <canvas id="finalCanvas" class="layer"></canvas>
+
+    <div class="app">
+      <div class="card" id="mainCard">
+        <div id="startScreen">
+          <div style="height: 16px"></div>
+          <div class="big-heading" id="bigHeading">Happy Birthday Hafsa</div>
+          <div class="subtitle" id="typewriterIntro"></div>
+          <div style="margin-top: 22px">
+            <span class="dots" aria-hidden>
+              <span class="dot d1"></span>
+              <span class="dot d2"></span>
+              <span class="dot d3"></span>
+            </span>
+          </div>
+        </div>
+
+        <div id="questionScreen" style="display: none">
+          <div class="question">
+            <div style="font-weight: 900; font-size: 26px">Are you alone?</div>
+            <div style="margin-top: 10px">
+              <button class="btn" id="yesBtn">Yes</button>
+              <button class="btn ghost" id="noBtn">No</button>
+            </div>
+
+            <div id="noMessage" style="display: none" class="message">
+              <div style="font-weight: 800">
+                Take a little time alone — this surprise is just for you.
+              </div>
+              <div style="margin-top: 10px">
+                <button class="btn" id="gotIt">Got it</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="photoScreen" style="display: none">
+          <div class="photo-wrap">
+            <div class="avatar" id="avatarWrap">
+              <img
+                id="avatarImg"
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&q=60"
+                alt="Hafsa"
+              />
+            </div>
+            <div class="wish" id="wishTypewriter"></div>
+            <button class="surprise-btn" id="openSurprise">Surprise</button>
+          </div>
+        </div>
+
+        <div id="slideshowScreen" style="display: none">
+          <div class="slideshow" id="slideshow"></div>
+          <div id="afterSlides" style="display: none">
+            <div class="final-wish" id="finalWishText"></div>
+          </div>
+        </div>
+
+        <div class="footer">
+          Made with ❤️ — Fakiha
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const FRIEND_NAME = "Hafsa";
+      const photos = [
+        "image1.jpg",
+        "image2.jpg",
+        "image4.jpg",
+        "image9.jpg",
+        "image6.jpg",
+      ];
+
+      const startScreen = document.getElementById("startScreen");
+      const questionScreen = document.getElementById("questionScreen");
+      const photoScreen = document.getElementById("photoScreen");
+      const slideshowScreen = document.getElementById("slideshowScreen");
+      const typewriterIntro = document.getElementById("typewriterIntro");
+      const bigHeading = document.getElementById("bigHeading");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const noMessage = document.getElementById("noMessage");
+      const gotIt = document.getElementById("gotIt");
+      const avatarImg = document.getElementById("avatarImg");
+      const wishTypewriter = document.getElementById("wishTypewriter");
+      const openSurprise = document.getElementById("openSurprise");
+      const slideshow = document.getElementById("slideshow");
+      const afterSlides = document.getElementById("afterSlides");
+      const finalWishText = document.getElementById("finalWishText");
+
+      bigHeading.textContent = `Happy Birthday ${FRIEND_NAME}`;
+      avatarImg.alt = FRIEND_NAME;
+      avatarImg.src = photos.length ? photos[0] : avatarImg.src;
+
+      const introText = "Something special is coming";
+      let idx = 0;
+      function typeIntro() {
+        if (idx <= introText.length) {
+          typewriterIntro.textContent = introText.slice(0, idx);
+          idx++;
+          setTimeout(typeIntro, 70);
+        }
+      }
+      typeIntro();
+
+      setTimeout(() => {
+        startScreen.style.display = "none";
+        questionScreen.style.display = "block";
+        startFireworkLoop(1);
+      }, 4500);
+
+      noBtn.addEventListener("click", () => {
+        noMessage.style.display = "block";
+      });
+      gotIt.addEventListener("click", () => {
+        noMessage.style.display = "none";
+      });
+      yesBtn.addEventListener("click", () => {
+        questionScreen.style.display = "none";
+        photoScreen.style.display = "block";
+        startWishTypewriter(`A very happy birthday to you, ${FRIEND_NAME}! 💖`);
+        burstConfetti(80);
+      });
+
+      function startWishTypewriter(text) {
+        let k = 0;
+        wishTypewriter.textContent = "";
+        (function tw() {
+          if (k <= text.length) {
+            wishTypewriter.textContent = text.slice(0, k);
+            k++;
+            setTimeout(tw, 45);
+          }
+        })();
+      }
+
+      openSurprise.addEventListener("click", () => {
+        photoScreen.style.display = "none";
+        slideshowScreen.style.display = "block";
+        buildSlideshow();
+        startSlideShow();
+        startFireworkLoop(2);
+        startConfettiLoop();
+      });
+
+      function buildSlideshow() {
+        slideshow.innerHTML = "";
+        photos.forEach((src, i) => {
+          const s = document.createElement("div");
+          s.className = "slide" + (i === 0 ? " active" : "");
+          const img = document.createElement("img");
+          img.src = src;
+          s.appendChild(img);
+          slideshow.appendChild(s);
+        });
+      }
+      let slideIndex = 0,
+        slideTimer;
+      function startSlideShow() {
+        const slides = slideshow.querySelectorAll(".slide");
+        if (!slides.length) return endSlides();
+        slideIndex = 0;
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => {
+          slides[slideIndex].classList.remove("active");
+          slideIndex++;
+          if (slideIndex >= slides.length) {
+            clearInterval(slideTimer);
+            endSlides();
+            return;
+          }
+          slides[slideIndex].classList.add("active");
+        }, 3000);
+      }
+      function endSlides() {
+        stopConfettiLoop();
+        stopFireworkLoop();
+        afterSlides.style.display = "block";
+        finalWishText.textContent =
+          "Wishing you all the love, laughter and cake today 🎂✨";
+        typeFinal(finalWishText.textContent, finalWishText);
+        startFullFireworksBurst();
+      }
+      function typeFinal(text, el) {
+        el.textContent = "";
+        let p = 0;
+        (function t() {
+          if (p <= text.length) {
+            el.textContent = text.slice(0, p);
+            p++;
+            setTimeout(t, 45);
+          }
+        })();
+      }
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const fireCanvas = document.getElementById("fireCanvas");
+      const fc = fireCanvas.getContext("2d");
+      function resizeCanvas(canvas) {
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+      }
+      resizeCanvas(fireCanvas);
+      window.addEventListener("resize", () => resizeCanvas(fireCanvas));
+      let fireParticles = [],
+        fireRunning = false,
+        fireLoopInterval = null;
+      function createFirework(x, y, intensity = 30) {
+        const hue = Math.floor(rand(240, 330));
+        for (let i = 0; i < intensity; i++) {
+          fireParticles.push({
+            x,
+            y,
+            vx: Math.cos((i / intensity) * Math.PI * 2) * rand(1, 6),
+            vy: Math.sin((i / intensity) * Math.PI * 2) * rand(1, 6),
+            life: 40 + Math.floor(rand(0, 40)),
+            hue,
+          });
+        }
+      }
+      function drawFireworks() {
+        fc.fillStyle = "rgba(10,12,18,0.06)";
+        fc.fillRect(0, 0, fireCanvas.width, fireCanvas.height);
+        for (let i = fireParticles.length - 1; i >= 0; i--) {
+          const p = fireParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.02;
+          p.life--;
+          fc.beginPath();
+          fc.fillStyle = `hsla(${p.hue},80%,65%,${Math.max(p.life / 60, 0)})`;
+          fc.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          fc.fill();
+          if (p.life <= 0) fireParticles.splice(i, 1);
+        }
+        requestAnimationFrame(drawFireworks);
+      }
+      function startFireworkLoop(intensityLevel = 1) {
+        if (!fireRunning) {
+          fireRunning = true;
+          drawFireworks();
+        }
+        if (fireLoopInterval) clearInterval(fireLoopInterval);
+        fireLoopInterval = setInterval(() => {
+          for (let k = 0; k < intensityLevel; k++) {
+            createFirework(
+              rand(100, innerWidth - 100),
+              rand(80, innerHeight / 2),
+              22 + intensityLevel * 10
+            );
+          }
+        }, 900 - intensityLevel * 200);
+      }
+      function stopFireworkLoop() {
+        if (fireLoopInterval) clearInterval(fireLoopInterval);
+      }
+
+      function startFullFireworksBurst() {
+        for (let i = 0; i < 14; i++) {
+          createFirework(
+            rand(80, innerWidth - 80),
+            rand(80, innerHeight / 1.6),
+            36 + Math.floor(rand(0, 40))
+          );
+        }
+        setTimeout(() => {
+          stopFireworkLoop();
+        }, 6000);
+      }
+
+      const confettiCanvas = document.getElementById("confettiCanvas");
+      const cc = confettiCanvas.getContext("2d");
+      resizeCanvas(confettiCanvas);
+      window.addEventListener("resize", () => resizeCanvas(confettiCanvas));
+      let confettis = [],
+        confettiRunning = false,
+        confettiLoopInterval = null;
+      function spawnConfetti(n = 60) {
+        for (let i = 0; i < n; i++) {
+          confettis.push({
+            x: rand(0, confettiCanvas.width),
+            y: rand(-400, -10),
+            vx: rand(-1.5, 1.5),
+            vy: rand(2, 4.5),
+            size: rand(6, 12),
+            rot: rand(0, Math.PI * 2),
+            color: `hsl(${rand(200, 330)},80%,68%)`,
+          });
+        }
+      }
+      function drawConfetti() {
+        cc.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let i = confettis.length - 1; i >= 0; i--) {
+          const p = confettis[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03;
+          p.rot += 0.08;
+          cc.save();
+          cc.translate(p.x, p.y);
+          cc.rotate(p.rot);
+          cc.fillStyle = p.color;
+          cc.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          cc.restore();
+          if (p.y > confettiCanvas.height + 80) confettis.splice(i, 1);
+        }
+        requestAnimationFrame(drawConfetti);
+      }
+      function startConfettiLoop() {
+        if (!confettiRunning) {
+          confettiRunning = true;
+          drawConfetti();
+        }
+        if (confettiLoopInterval) clearInterval(confettiLoopInterval);
+        spawnConfetti(120);
+        confettiLoopInterval = setInterval(() => spawnConfetti(30), 1200);
+      }
+      function stopConfettiLoop() {
+        if (confettiLoopInterval) clearInterval(confettiLoopInterval);
+      }
+      function burstConfetti(n = 90) {
+        spawnConfetti(n);
+        if (!confettiRunning) {
+          confettiRunning = true;
+          drawConfetti();
+        }
+      }
+
+      window.addEventListener("load", () => {
+        const cx = innerWidth / 2,
+          cy = innerHeight / 2.6;
+        for (let i = 0; i < 6; i++) {
+          createFirework(cx + rand(-100, 100), cy + rand(-100, 100), 22);
+        }
+        burstConfetti(50);
+      });
+    </script>
+  </body>
+</html>
